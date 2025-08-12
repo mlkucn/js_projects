@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+    background: #39297b;
+    color: #fff;
+}
+
+h1 {
+    text-align: center;
+    margin: 100px auto 50px;
+    font-weight: 600;
+}
+
+/* Form Alanı */
+form {
+    width: 90%;
+    max-width: 600px;
+    margin: auto;
+    height: 60px; 
+    background: #434989;
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+}
+
+form input {
+    flex: 1;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 16px;
+    padding: 0 20px;
+}
+
+form button {
+    padding: 0 30px;
+    height: 100%;
+    background: #f06f38;
+    color: #fff;
+    font-size: 16px;
+    border: 0;
+    outline: 0;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    cursor: pointer;
+}
+
+::placeholder {
+    color: #fff;
+    font-size: 16px;
+}
+
+/* Buton */
+#show-more-btn {
+    width: 130px;
+    height: 45px;
+    font-size: 16px;
+    background: #f06f38;
+    color: #fff;
+    border: 0;
+    outline: 0;
+    padding: 10px 20px;
+    margin: 20px auto;
+    cursor: pointer;
+    display: none;
+    border-radius: 5px;
+}
+#search-result {
+    width: 90%;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Otomatik kolon ayarı */
+    gap: 20px;
+}
+#search-result img {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* RESPONSIVE TASARIM */
+@media (max-width: 768px) {
+    form {
+        height: 50px;
+    }
+
+    form input {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+
+    form button {
+        padding: 0 20px;
+        font-size: 14px;
+    }
+
+    #search-result {
+        grid-template-columns: 1fr; /* Küçük ekranlarda tek sütun */
+    }
+
+    #search-result img {
+        height: 180px;
+    }
+
+    #show-more-btn {
+        font-size: 14px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    form {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    form input {
+        width: 100%;
+        padding: 10px;
+    }
+
+    form button {
+        width: 100%;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+    #search-result img {
+        height: 150px;
+    }
+
+    #show-more-btn {
+        width: 100px;
+        height: 35px;
+    }
+}

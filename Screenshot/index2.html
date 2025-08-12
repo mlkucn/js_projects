@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Screenshot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .capture-area {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background-color: #dfe6e9;
+            margin: 20px auto;
+            padding: 20px;
+            border: 2px dashed #636e72;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #0984e3;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #74b9ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="capture-area" id="capture-area">
+        <h2>Screenshot This Area</h2>
+        <p>This is the area you want to capture as an image.</p>
+    </div>
+    <button id="capture-btn">Capture Screenshot</button>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script>
+        // HTML2Canvas ile belirli bir alanın ekran görüntüsünü al
+        document.getElementById("capture-btn").addEventListener("click", () => {
+            const captureArea = document.getElementById("capture-area");
+
+            html2canvas(captureArea).then(canvas => {
+                // Ekran görüntüsünü indirilebilir hale getir
+                const imageURL = canvas.toDataURL("image/png");
+                const link = document.createElement("a");
+                link.href = imageURL;
+                link.download = "area-screenshot.png";
+                link.click();
+            }).catch(error => {
+                console.error("Screenshot alma hatası:", error);
+            });
+        });
+    </script>
+</body>
+</html>

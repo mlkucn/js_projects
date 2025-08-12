@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Eyes</title>
+</head>
+<body>
+    <div class="eyes">
+        <div class="eye">
+            <div class="baby"></div>
+        </div>
+        <div class="eye">
+            <div class="baby"></div>
+        </div>
+    </div>
+    
+</body>
+
+<script>
+    let babies = document.getElementsByClassName("baby");
+    
+    document.onmousemove = function(){
+        let x = event.clientX*100/window.innerWidth+"%";
+        let y = event.clientY*100/window.innerHeight+"%";
+
+        for(let i=0; i<2; i++){
+            babies[i].style.top = y;
+            babies[i].style.left = x;
+            babies[i].style.transform = "translate(-"+x+",-"+y+")"
+        }
+       
+    }
+
+
+</script>
+</html>
